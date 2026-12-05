@@ -28,6 +28,42 @@ nix run github:legendarymsr/brave-origin-nix --no-write-lock-file --refresh
 
 ---
 
+## On another distro (Nix as a package manager)
+
+You don't need NixOS. The flake works on any x86_64 Linux distro once the Nix package manager is installed.
+
+1. Install Nix with the official multi-user installer from [nixos.org](https://nixos.org/download/):
+
+```bash
+sh <(curl -L https://nixos.org/nix/install) --daemon
+```
+
+2. Turn on flakes, then open a new terminal:
+
+```bash
+mkdir -p ~/.config/nix
+echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+```
+
+3. Install Brave Origin into your profile and start it:
+
+```bash
+nix profile install github:legendarymsr/brave-origin-nix
+brave-origin
+```
+
+Log out and back in once so your desktop's app menu picks up the Brave Origin entry.
+
+To update later:
+
+```bash
+nix profile upgrade --all --refresh
+```
+
+**Sandbox:** without the NixOS module there is no setuid `chrome-sandbox`, so the launcher warns and starts with `--no-sandbox`. To get the sandbox, run the manual setup under [Sandboxing](#sandboxing) after each reboot.
+
+---
+
 ## home-manager
 
 In your flake inputs:

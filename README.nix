@@ -18,6 +18,36 @@
   '';
 
   # ─────────────────────────────────────────────────────────────────────────
+  # ── On another distro (Nix as a package manager) ─────────────────────────
+  # No NixOS needed; works on any x86_64 Linux distro with Nix installed.
+  # Log out and back in once after installing so the app menu shows it.
+  # Without the NixOS module the launcher uses --no-sandbox; see
+  # sandboxing.manualSetup below (repeat after each reboot).
+  otherDistro = {
+    # 1. Official multi-user installer (nixos.org/download):
+    installNix = ''
+      sh <(curl -L https://nixos.org/nix/install) --daemon
+    '';
+
+    # 2. Turn on flakes, then open a new terminal:
+    enableFlakes = ''
+      mkdir -p ~/.config/nix
+      echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+    '';
+
+    # 3. Install into your profile and start it:
+    install = ''
+      nix profile install github:legendarymsr/brave-origin-nix
+      brave-origin
+    '';
+
+    # Update later:
+    update = ''
+      nix profile upgrade --all --refresh
+    '';
+  };
+
+  # ─────────────────────────────────────────────────────────────────────────
   # ── home-manager ─────────────────────────────────────────────────────────
   homeManager = {
     # Add to flake inputs:
